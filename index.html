@@ -1,0 +1,2447 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#100815">
+<title>RANIA — Beyond Every Tomorrow</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#100815;
+ --bg2:#1b1022;
+ --panel:#24162d;
+ --pink:#ff9bc9;
+ --rose:#dc619b;
+ --gold:#e8c58c;
+ --purple:#a68bd8;
+ --white:#fff1f8;
+ --muted:#c4aecb;
+ --line:#ffffff18;
+ --serif:'Amiri',serif;
+ --sans:'Cairo',sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--white);
+ font-family:var(--sans);
+ overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--pink);color:#241020}
+
+#universe{
+ position:fixed;
+ inset:0;
+ z-index:0;
+ overflow:hidden;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse at 20% 20%,#46223d55,transparent 40%),
+ radial-gradient(ellipse at 80% 80%,#32205444,transparent 40%);
+}
+.star{
+ position:absolute;
+ border-radius:50%;
+ background:#fff;
+ box-shadow:0 0 9px #fff,0 0 18px #e9a4d0;
+ animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+ from{opacity:.15;transform:scale(.6)}
+ to{opacity:1;transform:scale(1.5)}
+}
+.floating-heart{
+ position:absolute;
+ bottom:-50px;
+ color:#ff9bc9;
+ animation:floatUp linear forwards;
+ text-shadow:0 0 12px #ff9bc9;
+}
+@keyframes floatUp{
+ 0%{opacity:0;transform:translateY(0) rotate(0)}
+ 15%{opacity:.8}
+ 100%{opacity:0;transform:translateY(-110vh) rotate(360deg)}
+}
+.shooting{
+ position:absolute;
+ height:2px;
+ width:100px;
+ background:linear-gradient(90deg,transparent,#fff,#ffb4d8,transparent);
+ transform:rotate(-30deg);
+ animation:shoot 3s linear forwards;
+}
+@keyframes shoot{
+ from{opacity:1;transform:translate(0,0) rotate(-30deg)}
+ to{opacity:0;transform:translate(-500px,300px) rotate(-30deg)}
+}
+.page{position:relative;z-index:1}
+.hidden{display:none!important}
+
+/* INTRO */
+
+#intro{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:
+ radial-gradient(ellipse at center,#40213e 0%,#1b1028 45%,#09060d 100%);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:25px;
+ transition:1.2s;
+}
+#intro.exit{
+ opacity:0;
+ transform:scale(1.12);
+ pointer-events:none;
+}
+.intro-stars{
+ font-size:45px;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+ to{text-shadow:0 0 40px #ff9bc9;transform:scale(1.1)}
+}
+.intro-title{
+ font:clamp(55px,13vw,105px) var(--serif);
+ color:#ffd3e7;
+ text-shadow:0 0 40px #e86aa9;
+ margin:15px 0;
+}
+.intro-sub{
+ letter-spacing:4px;
+ font-size:10px;
+ color:var(--gold);
+}
+.intro-desc{
+ max-width:470px;
+ line-height:2.2;
+ color:#ddc5df;
+ margin:20px auto 30px;
+}
+.enter-btn{
+ border:1px solid #ffbadb;
+ background:linear-gradient(120deg,#f1cf9b,#ff9bc9,#b99be4);
+ color:#271425;
+ padding:15px 35px;
+ border-radius:50px;
+ font-weight:900;
+ box-shadow:0 0 35px #f47bb455;
+ transition:.4s;
+}
+.enter-btn:hover{transform:scale(1.07);box-shadow:0 0 55px #ff9bc9}
+.intro-footer{
+ margin-top:30px;
+ font-size:10px;
+ letter-spacing:3px;
+ color:#a98ba9;
+}
+
+/* NAV */
+
+.nav{
+ position:fixed;
+ top:0;
+ right:0;
+ left:0;
+ z-index:50;
+ padding:12px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:#100815dd;
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(18px);
+}
+.brand{
+ font:25px var(--serif);
+ color:var(--pink);
+ letter-spacing:2px;
+}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.nav-btn{
+ border:1px solid #ffffff20;
+ background:#ffffff09;
+ color:white;
+ padding:8px 13px;
+ border-radius:30px;
+ font-size:12px;
+}
+.nav-btn:hover{background:#ff9bc922}
+.music-playing{color:var(--pink)!important}
+.volume-bars{
+ display:inline-flex;
+ align-items:center;
+ gap:3px;
+ height:15px;
+ margin-left:5px;
+}
+.volume-bars i{
+ display:block;
+ width:3px;
+ height:5px;
+ background:var(--pink);
+ animation:bars .7s infinite alternate;
+}
+.volume-bars i:nth-child(2){animation-delay:.2s}
+.volume-bars i:nth-child(3){animation-delay:.4s}
+@keyframes bars{to{height:14px}}
+
+/* GENERAL */
+
+section{
+ padding:100px 7%;
+ position:relative;
+}
+.section-heading{
+ max-width:760px;
+ margin:0 auto 45px;
+ text-align:center;
+}
+.eyebrow{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:4px;
+}
+.section-heading h2{
+ font:clamp(36px,7vw,62px)/1.45 var(--serif);
+ color:#ffd2e5;
+ margin:12px 0;
+}
+.section-heading p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:2.2;
+}
+.gold-line{
+ width:100px;
+ height:1px;
+ background:linear-gradient(90deg,transparent,var(--gold),transparent);
+ margin:20px auto;
+}
+.btn{
+ border:1px solid #ffb5d5;
+ background:linear-gradient(120deg,#f3d19b,#ff9bc9,#b69bdf);
+ color:#281325;
+ padding:13px 27px;
+ border-radius:40px;
+ font-weight:800;
+ transition:.3s;
+ box-shadow:0 8px 25px #ff9bc922;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 35px #ff9bc955}
+.ghost{
+ border:1px solid #ff9bc955;
+ color:#ffe2ef;
+ background:#ffffff09;
+ padding:11px 20px;
+ border-radius:35px;
+}
+.glass{
+ background:linear-gradient(135deg,#ffffff12,#ffffff04);
+ border:1px solid var(--line);
+ border-radius:25px;
+ backdrop-filter:blur(14px);
+ box-shadow:0 20px 50px #0003;
+}
+.center{text-align:center}
+
+/* HERO */
+
+.hero{
+ min-height:100svh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ background:
+ linear-gradient(180deg,#10081588,#100815dd),
+ url('cover.JPEG') center/cover;
+ padding-top:140px;
+}
+.hero-inner{max-width:850px}
+.hero-label{
+ color:var(--gold);
+ letter-spacing:5px;
+ font-size:11px;
+}
+.hero h1{
+ font:clamp(65px,14vw,130px)/1.25 var(--serif);
+ margin:20px 0;
+ color:#fff0f8;
+ text-shadow:0 0 45px #ff9bc977;
+}
+.hero h1 span{color:var(--pink)}
+.hero-description{
+ max-width:620px;
+ margin:auto;
+ line-height:2.3;
+ color:#e6d0e5;
+ font-size:16px;
+}
+.hero-actions{
+ margin-top:35px;
+ display:flex;
+ gap:12px;
+ justify-content:center;
+ flex-wrap:wrap;
+}
+.scroll-cue{
+ margin-top:65px;
+ color:#c5a8c7;
+ font-size:11px;
+ letter-spacing:3px;
+ animation:float 2s infinite;
+}
+@keyframes float{50%{transform:translateY(8px)}}
+
+/* PROGRESS */
+
+.progress-wrap{
+ position:fixed;
+ top:0;
+ right:0;
+ height:3px;
+ width:100%;
+ z-index:80;
+}
+#progress{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,var(--pink),var(--gold));
+ box-shadow:0 0 10px var(--pink);
+}
+
+/* STORY */
+
+.story{
+ background:linear-gradient(180deg,#100815,#21122b,#100815);
+}
+.story-card{
+ max-width:850px;
+ padding:40px;
+ margin:auto;
+ text-align:center;
+}
+.story-icon{font-size:65px}
+.story-card h3{
+ font:36px var(--serif);
+ color:var(--pink);
+}
+.story-card p{
+ color:#dfc9e0;
+ line-height:2.4;
+ font-size:15px;
+}
+
+/* CHAPTER NAV */
+
+.chapter-list{
+ max-width:850px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
+}
+.chapter{
+ padding:22px 10px;
+ text-align:center;
+ border:1px solid var(--line);
+ background:#ffffff08;
+ border-radius:18px;
+ transition:.3s;
+}
+.chapter:hover{
+ transform:translateY(-6px);
+ border-color:#ff9bc988;
+ background:#ff9bc912;
+}
+.chapter .number{
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:2px;
+}
+.chapter .chapter-icon{
+ font-size:30px;
+ margin:10px;
+}
+.chapter strong{display:block;font-size:13px}
+
+/* LETTER */
+
+.letter-section{
+ background:radial-gradient(ellipse at center,#48213e,#100815 70%);
+ text-align:center;
+}
+.envelope{
+ width:min(330px,85vw);
+ height:220px;
+ margin:60px auto 35px;
+ position:relative;
+ cursor:pointer;
+ perspective:1000px;
+}
+.envelope-base{
+ position:absolute;
+ inset:0;
+ border-radius:12px;
+ background:linear-gradient(135deg,#e990b7,#95446e);
+ box-shadow:0 20px 45px #0008;
+}
+.envelope-paper{
+ position:absolute;
+ top:12px;
+ left:8%;
+ width:84%;
+ height:185px;
+ border-radius:7px;
+ background:#fff1f6;
+ color:#753e59;
+ padding:22px 12px;
+ font:22px/2 var(--serif);
+ z-index:2;
+ transition:.8s;
+}
+.envelope-flap{
+ position:absolute;
+ top:0;
+ left:0;
+ width:0;
+ height:0;
+ border-left:165px solid transparent;
+ border-right:165px solid transparent;
+ border-top:125px solid #ffc8dc;
+ transform-origin:top;
+ transition:.8s;
+ z-index:4;
+}
+.envelope-seal{
+ position:absolute;
+ top:83px;
+ left:50%;
+ transform:translateX(-50%);
+ z-index:5;
+ background:#a93d73;
+ border:2px solid #ffd7e8;
+ border-radius:50%;
+ width:52px;
+ height:52px;
+ display:grid;
+ place-items:center;
+ font-size:25px;
+ transition:.4s;
+}
+.envelope.open .envelope-flap{transform:rotateX(180deg)}
+.envelope.open .envelope-paper{transform:translateY(-115px)}
+.envelope.open .envelope-seal{opacity:0}
+.letter-text{
+ display:none;
+ max-width:750px;
+ margin:35px auto;
+ padding:30px;
+ background:#fff1f6;
+ color:#69364e;
+ border-radius:20px;
+ font:22px/2.2 var(--serif);
+ text-align:right;
+}
+.letter-text.show{display:block;animation:appear .8s}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:none}
+}
+
+/* VOICE */
+
+.voice-section{
+ background:linear-gradient(180deg,#100815,#211329);
+}
+.voice-card{
+ max-width:650px;
+ margin:auto;
+ padding:35px 25px;
+ text-align:center;
+}
+.voice-art{
+ font-size:65px;
+ filter:drop-shadow(0 0 20px #ff9bc9);
+}
+.voice-card h3{
+ font:32px var(--serif);
+ color:var(--pink);
+}
+.voice-card p{color:var(--muted);line-height:2}
+.voice-play{
+ width:75px;
+ height:75px;
+ border-radius:50%;
+ border:1px solid #ff9bc9;
+ background:linear-gradient(135deg,#e8c58c,#ff9bc9);
+ color:#291325;
+ font-size:27px;
+ margin:15px;
+ box-shadow:0 0 30px #ff9bc955;
+}
+.voice-status{font-size:12px;color:var(--gold)}
+
+/* GARDEN */
+
+.garden{
+ background:radial-gradient(ellipse at center,#35203c,#100815 75%);
+ text-align:center;
+}
+.flower-grid{
+ max-width:900px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:18px;
+}
+.flower{
+ min-height:160px;
+ border-radius:20px;
+ background:#ffffff09;
+ border:1px solid #ff9bc933;
+ display:grid;
+ place-items:center;
+ transition:.4s;
+}
+.flower:hover{transform:scale(1.05);background:#ff9bc919}
+.flower button{
+ border:0;
+ background:none;
+ color:white;
+ width:100%;
+ height:100%;
+ padding:15px;
+}
+.flower .emoji{font-size:43px;display:block;margin-bottom:12px}
+.flower span:last-child{font-size:12px}
+.secret-message{
+ max-width:650px;
+ margin:30px auto;
+ padding:25px;
+ border-radius:20px;
+ background:#ffffff0c;
+ border:1px solid #ff9bc955;
+ color:#ffe2ef;
+ font:24px/2 var(--serif);
+ display:none;
+}
+.secret-message.show{display:block;animation:appear .5s}
+
+/* TIME MACHINE */
+
+.time-machine{
+ background:
+ linear-gradient(#100815c9,#100815e8),
+ url('island.JPEG') center/cover;
+ text-align:center;
+}
+.machine-card{
+ max-width:720px;
+ margin:auto;
+ padding:35px;
+}
+.machine-icon{font-size:70px}
+.machine-card h3{font:35px var(--serif);color:var(--gold)}
+.machine-card p{line-height:2;color:#e0cde0}
+.machine-options{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ justify-content:center;
+ margin:25px 0;
+}
+.machine-options button{
+ padding:12px 20px;
+ border-radius:30px;
+ border:1px solid #ff9bc955;
+ background:#ffffff0c;
+ color:white;
+}
+.machine-options button.selected{
+ background:#ff9bc944;
+ border-color:var(--pink);
+}
+.future-result{
+ display:none;
+ margin-top:25px;
+ padding:25px;
+ border-radius:18px;
+ background:#ffffff0d;
+ font:23px/2 var(--serif);
+ color:#ffe1ed;
+}
+.future-result.show{display:block;animation:appear .7s}
+
+/* MEMORIES */
+
+.memories{
+ background:linear-gradient(180deg,#100815,#25132d,#100815);
+}
+.memory-intro{
+ max-width:700px;
+ margin:0 auto 35px;
+ text-align:center;
+ color:var(--muted);
+ line-height:2.2;
+}
+.memory-grid{
+ max-width:1050px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:22px;
+}
+.memory-card{
+ overflow:hidden;
+ border-radius:22px;
+ border:1px solid #ff9bc944;
+ background:#21142a;
+ transition:.4s;
+}
+.memory-card:hover{
+ transform:translateY(-7px);
+ box-shadow:0 20px 45px #ff9bc922;
+}
+.memory-image{
+ position:relative;
+ overflow:hidden;
+ cursor:pointer;
+}
+.memory-image img{
+ width:100%;
+ height:320px;
+ object-fit:cover;
+ display:block;
+ transition:.7s;
+}
+.memory-card:hover img{transform:scale(1.06)}
+.memory-number{
+ position:absolute;
+ top:14px;
+ right:14px;
+ padding:6px 13px;
+ border-radius:30px;
+ background:#140b1ccc;
+ border:1px solid #ffb5d8;
+ font-size:10px;
+ color:#ffd5e8;
+}
+.memory-caption{
+ padding:17px;
+ text-align:center;
+}
+.memory-caption h3{
+ margin:0 0 5px;
+ font:25px var(--serif);
+ color:#ffb7d7;
+}
+.memory-caption p{
+ margin:0;
+ color:#cbb6d0;
+ font-size:12px;
+ line-height:1.9;
+}
+.memory-modal{
+ position:fixed;
+ inset:0;
+ z-index:110;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ background:#08040cf2;
+ padding:20px;
+}
+.memory-modal.show{display:flex}
+.memory-modal img{
+ max-width:95vw;
+ max-height:75vh;
+ border-radius:18px;
+ box-shadow:0 0 45px #ff9bc944;
+}
+.modal-info{
+ position:absolute;
+ bottom:25px;
+ color:#ffe2ef;
+ text-align:center;
+ font:22px var(--serif);
+}
+.modal-close{
+ position:absolute;
+ top:20px;
+ left:20px;
+ border:1px solid #fff5;
+ background:#ffffff18;
+ color:white;
+ width:45px;
+ height:45px;
+ border-radius:50%;
+ font-size:25px;
+}
+
+/* WISH JAR */
+
+.wishes{
+ background:radial-gradient(ellipse at center,#40213d,#100815 75%);
+ text-align:center;
+}
+.jar-card{
+ max-width:680px;
+ margin:auto;
+ padding:35px;
+}
+.jar-icon{font-size:85px}
+.wish-label{
+ color:var(--gold);
+ letter-spacing:3px;
+ font-size:11px;
+}
+#wishText{
+ min-height:130px;
+ display:grid;
+ place-items:center;
+ font:clamp(24px,5vw,36px)/2 var(--serif);
+ color:#ffe0ed;
+}
+.wish-controls{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ justify-content:center;
+}
+
+/* GAME */
+
+.game{
+ background:linear-gradient(180deg,#100815,#24132f);
+}
+.game-card{
+ max-width:720px;
+ margin:auto;
+ padding:35px;
+ text-align:center;
+}
+.game-card h3{
+ font:34px var(--serif);
+ color:var(--pink);
+}
+.game-question{
+ font:25px/2 var(--serif);
+ margin:25px 0;
+}
+.answers{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.answer{
+ padding:14px;
+ background:#ffffff09;
+ border:1px solid #ff9bc944;
+ border-radius:15px;
+ color:white;
+ transition:.3s;
+}
+.answer:hover{background:#ff9bc922}
+.answer.correct{background:#285e4b88;border-color:#7ad4a5}
+.answer.wrong{background:#773d5288;border-color:#ff9bc9}
+.game-feedback{
+ min-height:50px;
+ margin:20px 0;
+ color:var(--gold);
+ line-height:2;
+}
+.game-next{display:none}
+
+/* PROMISE */
+
+.promise{
+ min-height:75vh;
+ display:grid;
+ place-items:center;
+ text-align:center;
+ background:
+ linear-gradient(#100815a9,#100815e9),
+ url('stars.JPEG') center/cover;
+}
+.promise-inner{max-width:760px}
+.promise-heart{
+ font-size:80px;
+ animation:heartbeat 1.5s infinite;
+}
+@keyframes heartbeat{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.18)}
+}
+.promise h2{
+ font:clamp(40px,8vw,68px)/1.5 var(--serif);
+ color:#ffd3e7;
+}
+.promise p{line-height:2.3;color:#e4d0e4}
+.promise-reveal{
+ display:none;
+ margin:30px auto 0;
+ padding:30px;
+ background:#ffffff10;
+ border:1px solid #ff9bc955;
+ border-radius:22px;
+ font:24px/2.2 var(--serif);
+}
+.promise-reveal.show{display:block;animation:appear .8s}
+
+/* FINAL */
+
+.final{
+ min-height:90vh;
+ display:grid;
+ place-items:center;
+ text-align:center;
+ background:
+ radial-gradient(ellipse at center,#4b203e,#100815 75%);
+}
+.final-inner{max-width:850px}
+.final-flower{font-size:65px}
+.final h2{
+ font:clamp(55px,11vw,100px)/1.3 var(--serif);
+ color:var(--pink);
+ text-shadow:0 0 35px #ff9bc955;
+}
+.final p{line-height:2.4;color:#e0c9df}
+.signature{
+ font:32px var(--serif);
+ color:var(--gold);
+ margin:35px 0;
+}
+.final-heart{font-size:40px;letter-spacing:12px}
+footer{
+ padding:35px 15px;
+ text-align:center;
+ border-top:1px solid var(--line);
+ color:#a991ad;
+ font-size:11px;
+ letter-spacing:2px;
+}
+
+/* TOAST */
+
+.toast{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translate(-50%,30px);
+ opacity:0;
+ z-index:150;
+ background:#fff0f6;
+ color:#572b48;
+ padding:12px 22px;
+ border-radius:40px;
+ max-width:90%;
+ text-align:center;
+ transition:.4s;
+ font-size:13px;
+ pointer-events:none;
+}
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+/* CONFETTI */
+
+.confetti{
+ position:fixed;
+ top:-20px;
+ z-index:140;
+ pointer-events:none;
+ animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+ to{transform:translateY(110vh) rotate(900deg);opacity:0}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+ section{padding:85px 5%}
+ .nav{padding:10px 3%}
+ .brand{font-size:19px}
+ .nav-btn{padding:7px 9px;font-size:10px}
+ .chapter-list{grid-template-columns:repeat(2,1fr)}
+ .flower-grid{grid-template-columns:repeat(2,1fr)}
+ .memory-grid{grid-template-columns:1fr}
+ .memory-image img{height:280px}
+ .story-card{padding:25px 18px}
+ .machine-card,.jar-card,.game-card{padding:25px 17px}
+ .envelope-flap{
+  border-left-width:calc(min(165px,42.5vw));
+  border-right-width:calc(min(165px,42.5vw));
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  scroll-behavior:auto!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div id="universe"></div>
+<div class="progress-wrap"><div id="progress"></div></div>
+
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<audio id="voice" src="voice.m4a" preload="metadata"></audio>
+
+<!-- INTRO -->
+
+<div id="intro">
+
+ <div class="intro-stars">✦ ♡ ✦</div>
+
+ <div class="intro-sub">A SECRET UNIVERSE CREATED FOR ONE GIRL</div>
+
+ <h1 class="intro-title">RANIA</h1>
+
+ <div style="color:#eac4dc;font:25px var(--serif)">
+  Beyond Every Tomorrow
+ </div>
+
+ <p class="intro-desc">
+  هناك عالم صغير ينتظركِ…
+  عالم لا يشبه أي مكان آخر،
+  لأن قصته تبدأ باسمكِ أنتِ.
+ </p>
+
+ <button class="enter-btn" onclick="enterWorld()">
+  افتحي عالمكِ السري ♡
+ </button>
+
+ <div class="intro-footer">CREATED BY ABDO · 2027</div>
+
+</div>
+
+<div class="page">
+
+<!-- NAV -->
+
+<nav class="nav">
+
+ <div class="brand">RANIA ♡</div>
+
+ <div class="nav-actions">
+
+  <button class="nav-btn" onclick="toggleMusic()" id="musicButton">
+   ♫ الموسيقى
+  </button>
+
+  <button class="nav-btn" onclick="scrollToSection('final')">
+   ♡
+  </button>
+
+ </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+ <div class="hero-inner">
+
+  <div class="hero-label">
+   JANUARY 01 · 2027 · OUR NEW CHAPTER
+  </div>
+
+  <h1>
+   A World<br>
+   <span>For Rania</span>
+  </h1>
+
+  <p class="hero-description">
+   في بداية عام جديد، لم أرد أن أكتب لكِ تهنئة عادية.
+   أردت أن أصنع لكِ عالماً،
+   كل زاوية فيه تحمل رسالة،
+   وكل نجمة فيه تذكّركِ أنكِ إنسانة مميزة.
+  </p>
+
+  <div class="hero-actions">
+   <button class="btn" onclick="scrollToSection('story')">
+    اكتشفي الحكاية ✨
+   </button>
+
+   <button class="ghost" onclick="scrollToSection('memories')">
+    ذكرياتنا ❤️
+   </button>
+  </div>
+
+  <div class="scroll-cue">SCROLL TO ENTER OUR WORLD ↓</div>
+
+ </div>
+
+</section>
+
+<!-- STORY -->
+
+<section class="story" id="story">
+
+ <div class="section-heading">
+  <div class="eyebrow">PROLOGUE · 001</div>
+  <h2>كل الحكايات تبدأ من مكان ما</h2>
+  <p>لكن هذه الحكاية تبدأ باسم فتاة واحدة.</p>
+  <div class="gold-line"></div>
+ </div>
+
+ <div class="story-card glass">
+
+  <div class="story-icon">🌌</div>
+
+  <h3>مرحباً بكِ يا رانيا</h3>
+
+  <p>
+   تخيلي أن هناك عالماً بعيداً،
+   لا توجد فيه ساعات تقيس الوقت،
+   ولا مسافات تفصل بين الأحلام.
+
+   <br><br>
+
+   في ذلك العالم، توجد حديقة من النجوم،
+   وقلعة من الأمنيات،
+   ومكتبة تحتفظ بأجمل الرسائل.
+
+   <br><br>
+
+   واليوم، فُتحت أبواب ذلك العالم من أجلكِ.
+
+   <br><br>
+
+   لا تتوقعي أن تجدي كل شيء دفعة واحدة،
+   فالأشياء الجميلة تستحق أن نكتشفها ببطء.
+  </p>
+
+ </div>
+
+</section>
+
+<!-- CHAPTERS -->
+
+<section id="chapters">
+
+ <div class="section-heading">
+  <div class="eyebrow">YOUR JOURNEY</div>
+  <h2>خريطة عالمكِ</h2>
+  <p>اختاري أي فصل، أو عيشي الرحلة بالترتيب.</p>
+ </div>
+
+ <div class="chapter-list">
+
+  <button class="chapter" onclick="scrollToSection('letter')">
+   <div class="number">01</div>
+   <div class="chapter-icon">💌</div>
+   <strong>الرسالة السرية</strong>
+  </button>
+
+  <button class="chapter" onclick="scrollToSection('voiceSection')">
+   <div class="number">02</div>
+   <div class="chapter-icon">🎧</div>
+   <strong>صوت من القلب</strong>
+  </button>
+
+  <button class="chapter" onclick="scrollToSection('garden')">
+   <div class="number">03</div>
+   <div class="chapter-icon">🌹</div>
+   <strong>حديقة الأسرار</strong>
+  </button>
+
+  <button class="chapter" onclick="scrollToSection('machine')">
+   <div class="number">04</div>
+   <div class="chapter-icon">⌛</div>
+   <strong>آلة الزمن</strong>
+  </button>
+
+  <button class="chapter" onclick="scrollToSection('memories')">
+   <div class="number">05</div>
+   <div class="chapter-icon">📸</div>
+   <strong>ذكرياتنا</strong>
+  </button>
+
+  <button class="chapter" onclick="scrollToSection('wishes')">
+   <div class="number">06</div>
+   <div class="chapter-icon">✨</div>
+   <strong>صندوق الأمنيات</strong>
+  </button>
+
+  <button class="chapter" onclick="scrollToSection('game')">
+   <div class="number">07</div>
+   <div class="chapter-icon">💗</div>
+   <strong>لعبة القلب</strong>
+  </button>
+
+  <button class="chapter" onclick="scrollToSection('promise')">
+   <div class="number">08</div>
+   <div class="chapter-icon">♾️</div>
+   <strong>الوعد الأخير</strong>
+  </button>
+
+  <button class="chapter" onclick="scrollToSection('final')">
+   <div class="number">09</div>
+   <div class="chapter-icon">🌠</div>
+   <strong>النهاية الجميلة</strong>
+  </button>
+
+ </div>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="letter-section" id="letter">
+
+ <div class="section-heading">
+  <div class="eyebrow">CHAPTER 01 · THE LETTER</div>
+  <h2>رسالة لم تصل إلى أي أحد غيركِ</h2>
+  <p>اضغطي على الظرف وافتحي ما بداخله.</p>
+ </div>
+
+ <div class="envelope" id="envelope" onclick="openLetter()">
+
+  <div class="envelope-base"></div>
+
+  <div class="envelope-paper">
+   إلى رانيا…
+   <br>
+   هذه الرسالة تحمل شيئاً من قلبي ♡
+  </div>
+
+  <div class="envelope-flap"></div>
+
+  <div class="envelope-seal">♥</div>
+
+ </div>
+
+ <button class="ghost" onclick="openLetter()">
+  افتحي رسالتكِ 💌
+ </button>
+
+ <div class="letter-text" id="letterText">
+
+  إلى رانيا الغالية…
+
+  <br><br>
+
+  سنة جديدة بدأت، وأردت أن تكون أول هدية
+  مني إليكِ شيئاً مختلفاً عن كل الهدايا.
+
+  <br><br>
+
+  أردت أن أصنع لكِ مكاناً صغيراً،
+  كلما دخلتِ إليه وجدتِ كلمات جميلة،
+  وصوراً تحمل حكايات،
+  وموسيقى تذكّركِ بهذه اللحظة.
+
+  <br><br>
+
+  أتمنى أن تحمل لكِ سنة 2027
+  كل ما تتمنينه وأكثر.
+  أتمنى أن تكون أيامكِ خفيفة،
+  وأن تنجحي في كل ما تسعين إليه،
+  وأن لا تفقدي أبداً شغفكِ وأحلامكِ.
+
+  <br><br>
+
+  لا أعرف ماذا تخبئ لنا الأيام القادمة،
+  لكنني أعرف أن هذه اللحظة تستحق أن تُحفظ.
+
+  <br><br>
+
+  كل عام وأنتِ بخير يا رانيا.
+  وكل عام وأنتِ تستحقين أجمل الأشياء.
+
+  <br><br>
+
+  من عبدو… بكل الحب. ❤️
+
+ </div>
+
+</section>
+
+<!-- VOICE -->
+
+<section class="voice-section" id="voiceSection">
+
+ <div class="section-heading">
+  <div class="eyebrow">CHAPTER 02 · A REAL VOICE</div>
+  <h2>هناك شيء لا تستطيع الكتابة قوله</h2>
+  <p>لذلك تركت لكِ مساحة لصوتي أنا.</p>
+ </div>
+
+ <div class="voice-card glass">
+
+  <div class="voice-art">🎙️</div>
+
+  <h3>رسالة صوتية من عبدو</h3>
+
+  <p>
+   أحياناً تكون الكلمات المكتوبة جميلة،
+   لكن سماعها بصوت الشخص الذي كتبها
+   يجعلها مختلفة تماماً.
+  </p>
+
+  <button class="voice-play" id="voiceButton" onclick="toggleVoice()">
+   ▶
+  </button>
+
+  <div class="voice-status" id="voiceStatus">
+   اضغطي للاستماع إلى الرسالة
+  </div>
+
+  <div style="margin-top:22px;color:#bba6c4;font-size:11px">
+   A PERSONAL MESSAGE · JUST FOR YOU
+  </div>
+
+ </div>
+
+</section>
+
+<!-- GARDEN -->
+
+<section class="garden" id="garden">
+
+ <div class="section-heading">
+  <div class="eyebrow">CHAPTER 03 · SECRET GARDEN</div>
+  <h2>حديقة رانيا السحرية 🌹</h2>
+  <p>ثماني زهور، وكل زهرة تحمل شيئاً مختلفاً.</p>
+ </div>
+
+ <div class="flower-grid">
+
+  <div class="flower">
+   <button onclick="flowerMessage(0)">
+    <span class="emoji">🌹</span>
+    <span>الوردة الأولى</span>
+   </button>
+  </div>
+
+  <div class="flower">
+   <button onclick="flowerMessage(1)">
+    <span class="emoji">🌷</span>
+    <span>وردة الأحلام</span>
+   </button>
+  </div>
+
+  <div class="flower">
+   <button onclick="flowerMessage(2)">
+    <span class="emoji">🌸</span>
+    <span>زهرة الربيع</span>
+   </button>
+  </div>
+
+  <div class="flower">
+   <button onclick="flowerMessage(3)">
+    <span class="emoji">🌺</span>
+    <span>زهرة السعادة</span>
+   </button>
+  </div>
+
+  <div class="flower">
+   <button onclick="flowerMessage(4)">
+    <span class="emoji">🪷</span>
+    <span>زهرة السلام</span>
+   </button>
+  </div>
+
+  <div class="flower">
+   <button onclick="flowerMessage(5)">
+    <span class="emoji">🌻</span>
+    <span>زهرة الأمل</span>
+   </button>
+  </div>
+
+  <div class="flower">
+   <button onclick="flowerMessage(6)">
+    <span class="emoji">💐</span>
+    <span>باقة الحب</span>
+   </button>
+  </div>
+
+  <div class="flower">
+   <button onclick="flowerMessage(7)">
+    <span class="emoji">✨</span>
+    <span>الزهرة السرية</span>
+   </button>
+  </div>
+
+ </div>
+
+ <div class="secret-message" id="flowerSecret"></div>
+
+</section>
+
+<!-- TIME MACHINE -->
+
+<section class="time-machine" id="machine">
+
+ <div class="section-heading">
+  <div class="eyebrow">CHAPTER 04 · TIME MACHINE</div>
+  <h2>رسالة من المستقبل</h2>
+  <p>اختاري السنة التي تريدين أن تزوريها بخيالكِ.</p>
+ </div>
+
+ <div class="machine-card glass">
+
+  <div class="machine-icon">⌛</div>
+
+  <h3>آلة الزمن الخاصة برانيا</h3>
+
+  <p>
+   تخيلي أنكِ تستطيعين فتح نافذة على المستقبل.
+   أي صفحة من حياتكِ تودين قراءتها؟
+  </p>
+
+  <div class="machine-options">
+
+   <button onclick="chooseFuture(0,this)">بعد شهر 🌷</button>
+
+   <button onclick="chooseFuture(1,this)">بعد سنة ✨</button>
+
+   <button onclick="chooseFuture(2,this)">بعد خمس سنوات 🌌</button>
+
+   <button onclick="chooseFuture(3,this)">بعد عشر سنوات ♾️</button>
+
+  </div>
+
+  <div class="future-result" id="futureResult"></div>
+
+ </div>
+
+</section>
+
+<!-- MEMORIES -->
+
+<section class="memories" id="memories">
+
+ <div class="section-heading">
+  <div class="eyebrow">CHAPTER 05 · OUR MEMORIES</div>
+  <h2>عالمنا نحن الاثنين ❤️</h2>
+  <p>
+   ثماني صور، وثماني حكايات خيالية،
+   لكن أبطالها دائماً عبدو ورانيا.
+  </p>
+ </div>
+
+ <div class="memory-intro">
+  اضغطي على أي صورة لتشاهديها بالحجم الكامل.
+ </div>
+
+ <div class="memory-grid">
+
+  <article class="memory-card">
+   <div class="memory-image" onclick="showMemory(1)">
+    <span class="memory-number">MEMORY 01</span>
+    <img src="memory1.jpg" alt="Abdo and Rania under cherry blossoms" loading="lazy">
+   </div>
+   <div class="memory-caption">
+    <h3>بداية الحكاية 🌸</h3>
+    <p>تحت أزهار الكرز، تبدأ أجمل الفصول.</p>
+   </div>
+  </article>
+
+  <article class="memory-card">
+   <div class="memory-image" onclick="showMemory(2)">
+    <span class="memory-number">MEMORY 02</span>
+    <img src="memory2.jpg" alt="Abdo and Rania under moonlight" loading="lazy">
+   </div>
+   <div class="memory-caption">
+    <h3>تحت القمر 🌙</h3>
+    <p>سماء واسعة، ونجوم كثيرة، وحكاية واحدة.</p>
+   </div>
+  </article>
+
+  <article class="memory-card">
+   <div class="memory-image" onclick="showMemory(3)">
+    <span class="memory-number">MEMORY 03</span>
+    <img src="memory3.jpg" alt="Abdo and Rania in the rain" loading="lazy">
+   </div>
+   <div class="memory-caption">
+    <h3>دفء المطر ☔</h3>
+    <p>أجمل اللحظات تأتي أحياناً دون موعد.</p>
+   </div>
+  </article>
+
+  <article class="memory-card">
+   <div class="memory-image" onclick="showMemory(4)">
+    <span class="memory-number">MEMORY 04</span>
+    <img src="memory4.jpg" alt="Abdo and Rania rose garden" loading="lazy">
+   </div>
+   <div class="memory-caption">
+    <h3>حديقة الورد 🌹</h3>
+    <p>بين آلاف الورود، تبقى الحكاية أجمل.</p>
+   </div>
+  </article>
+
+  <article class="memory-card">
+   <div class="memory-image" onclick="showMemory(5)">
+    <span class="memory-number">MEMORY 05</span>
+    <img src="memory5.jpg" alt="Abdo and Rania candlelight" loading="lazy">
+   </div>
+   <div class="memory-caption">
+    <h3>موعد من الأحلام 🕯️</h3>
+    <p>التفاصيل الصغيرة تصنع عالماً كاملاً.</p>
+   </div>
+  </article>
+
+  <article class="memory-card">
+   <div class="memory-image" onclick="showMemory(6)">
+    <span class="memory-number">MEMORY 06</span>
+    <img src="memory6.jpg" alt="Abdo and Rania fireworks" loading="lazy">
+   </div>
+   <div class="memory-caption">
+    <h3>ليلة الأضواء 🎆</h3>
+    <p>بداية عام جديد وأمنيات لا تنتهي.</p>
+   </div>
+  </article>
+
+  <article class="memory-card">
+   <div class="memory-image" onclick="showMemory(7)">
+    <span class="memory-number">MEMORY 07</span>
+    <img src="memory7.jpg" alt="Abdo and Rania sunset" loading="lazy">
+   </div>
+   <div class="memory-caption">
+    <h3>نحو المستقبل 🌅</h3>
+    <p>كل غروب يحمل وعداً بشروق جديد.</p>
+   </div>
+  </article>
+
+  <article class="memory-card">
+   <div class="memory-image" onclick="showMemory(8)">
+    <span class="memory-number">MEMORY 08</span>
+    <img src="memory8.jpg" alt="Abdo and Rania forever" loading="lazy">
+   </div>
+   <div class="memory-caption">
+    <h3>إلى ما لا نهاية ♾️</h3>
+    <p>بعض الحكايات لا تحتاج إلى نهاية.</p>
+   </div>
+  </article>
+
+ </div>
+
+ <div class="center" style="margin-top:35px">
+  <p style="font:26px var(--serif);color:var(--pink)">
+   Abdo & Rania — Our Little Universe ♡
+  </p>
+ </div>
+
+</section>
+
+<!-- MEMORY MODAL -->
+
+<div class="memory-modal" id="memoryModal" onclick="closeMemory()">
+
+ <button class="modal-close" onclick="closeMemory()">×</button>
+
+ <img id="largeMemory" src="" alt="Our memory">
+
+ <div class="modal-info" id="memoryCaption"></div>
+
+</div>
+
+<!-- WISHES -->
+
+<section class="wishes" id="wishes">
+
+ <div class="section-heading">
+  <div class="eyebrow">CHAPTER 06 · THE WISH JAR</div>
+  <h2>صندوق 365 أمنية ✨</h2>
+  <p>كل ضغطة تفتح أمنية جديدة من عالم رانيا.</p>
+ </div>
+
+ <div class="jar-card glass">
+
+  <div class="jar-icon">🏺</div>
+
+  <div class="wish-label" id="wishNumber">WISH 001</div>
+
+  <div id="wishText">
+   أتمنى أن يكون عامكِ بداية أجمل أحلامكِ.
+  </div>
+
+  <div class="wish-controls">
+
+   <button class="btn" onclick="nextWish()">
+    افتحي أمنية جديدة ✨
+   </button>
+
+   <button class="ghost" onclick="randomWish()">
+    فاجئيني 💗
+   </button>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- GAME -->
+
+<section class="game" id="game">
+
+ <div class="section-heading">
+  <div class="eyebrow">CHAPTER 07 · HEART GAME</div>
+  <h2>هل قلبكِ يعرف الإجابة؟ 💗</h2>
+  <p>لعبة صغيرة، أربع محطات، ونهاية لطيفة.</p>
+ </div>
+
+ <div class="game-card glass">
+
+  <div style="color:var(--gold);font-size:11px" id="gameCounter">
+   QUESTION 01 / 04
+  </div>
+
+  <h3>اختبار عالم رانيا</h3>
+
+  <div class="game-question" id="gameQuestion">
+   ما الشيء الذي يجعل هذه الهدية مميزة؟
+  </div>
+
+  <div class="answers" id="answers">
+
+   <button class="answer" onclick="answerGame(0)">أنها مجرد موقع</button>
+
+   <button class="answer" onclick="answerGame(1)">أنها صُنعت خصيصاً لكِ</button>
+
+   <button class="answer" onclick="answerGame(2)">أنها تحتوي على نجوم</button>
+
+   <button class="answer" onclick="answerGame(3)">أنها تحتوي على صور</button>
+
+  </div>
+
+  <div class="game-feedback" id="gameFeedback"></div>
+
+  <button class="btn game-next" id="gameNext" onclick="nextQuestion()">
+   السؤال التالي
+  </button>
+
+ </div>
+
+</section>
+
+<!-- PROMISE -->
+
+<section class="promise" id="promise">
+
+ <div class="promise-inner">
+
+  <div class="eyebrow">CHAPTER 08 · THE LAST SECRET</div>
+
+  <div class="promise-heart">💗</div>
+
+  <h2>هناك سر أخير يا رانيا</h2>
+
+  <p>
+   وصلتِ إلى مكان لا يصل إليه الجميع.
+   بقيت لكِ رسالة واحدة،
+   لا تُفتح إلا عندما تكونين مستعدة.
+  </p>
+
+  <button class="btn" onclick="revealPromise()">
+   اكشفي السر الأخير ♡
+  </button>
+
+  <div class="promise-reveal" id="promiseReveal">
+
+   يا رانيا…
+
+   <br><br>
+
+   أتمنى أن يكون عام 2027 عاماً يشبه قلبكِ:
+   جميلاً، دافئاً، ومليئاً بالأشياء التي تحبينها.
+
+   <br><br>
+
+   أتمنى أن تجدي النجاح في أحلامكِ،
+   والطمأنينة في أيامكِ،
+   والسعادة في أبسط تفاصيل حياتكِ.
+
+   <br><br>
+
+   وأتمنى أن تتذكري دائماً
+   أن هناك شخصاً أراد أن يجعل بداية عامكِ
+   مختلفة عن كل البدايات السابقة.
+
+   <br><br>
+
+   هذه المفاجأة صنعت من أجلكِ.
+
+   <br><br>
+
+   — عبدو ❤️
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final" id="final">
+
+ <div class="final-inner">
+
+  <div class="final-flower">🌹</div>
+
+  <div class="eyebrow">THE END OF THIS CHAPTER</div>
+
+  <h2>RANIA</h2>
+
+  <p style="font:30px var(--serif);color:#f8d6e8">
+   But our story keeps going...
+  </p>
+
+  <p>
+   انتهت رحلتكِ في هذا العالم الصغير،
+   لكن أتمنى أن تكون بداية عامكِ أجمل
+   من كل ما تتخيلينه.
+   <br>
+   لا تنسي أن تبتسمي كثيراً،
+   وأن تحلمي كثيراً،
+   وأن تمنحي نفسكِ دائماً فرصة للسعادة.
+  </p>
+
+  <div class="signature">
+   Abdo & Rania ♡
+  </div>
+
+  <div class="final-heart">♡ ♥ ♡</div>
+
+  <br><br>
+
+  <button class="btn" onclick="restartWorld()">
+   عودي إلى بداية حكايتنا ↺
+  </button>
+
+ </div>
+
+</section>
+
+<footer>
+ RANIA — BEYOND EVERY TOMORROW
+ <br><br>
+ CREATED WITH LOVE BY ABDO · 2027
+ <br><br>
+ ♡ ONE WORLD · TWO HEARTS · ENDLESS POSSIBILITIES ♡
+</footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* ===================================
+   01 — UNIVERSE
+=================================== */
+
+const universe=document.getElementById('universe');
+
+for(let i=0;i<110;i++){
+
+ const star=document.createElement('span');
+
+ star.className='star';
+
+ const size=Math.random()*3+1;
+
+ star.style.width=size+'px';
+ star.style.height=size+'px';
+ star.style.left=Math.random()*100+'%';
+ star.style.top=Math.random()*100+'%';
+ star.style.animationDelay=Math.random()*4+'s';
+ star.style.animationDuration=(1+Math.random()*4)+'s';
+
+ universe.appendChild(star);
+
+}
+
+function createFloatingHeart(){
+
+ const heart=document.createElement('span');
+
+ heart.className='floating-heart';
+
+ heart.textContent=['♡','♥','✦','💗'][Math.floor(Math.random()*4)];
+
+ heart.style.left=Math.random()*100+'%';
+ heart.style.fontSize=(12+Math.random()*22)+'px';
+ heart.style.animationDuration=(8+Math.random()*9)+'s';
+
+ universe.appendChild(heart);
+
+ setTimeout(()=>heart.remove(),18000);
+
+}
+
+setInterval(createFloatingHeart,1200);
+
+function shootingStar(){
+
+ const s=document.createElement('span');
+
+ s.className='shooting';
+
+ s.style.top=Math.random()*60+'%';
+ s.style.left=Math.random()*100+'%';
+
+ universe.appendChild(s);
+
+ setTimeout(()=>s.remove(),3200);
+
+}
+
+setInterval(shootingStar,6500);
+
+
+/* ===================================
+   02 — INTRO AND AUDIO
+=================================== */
+
+const music=document.getElementById('music');
+const voice=document.getElementById('voice');
+
+let entered=false;
+
+function enterWorld(){
+
+ if(entered)return;
+
+ entered=true;
+
+ const intro=document.getElementById('intro');
+
+ intro.classList.add('exit');
+
+ music.volume=.35;
+
+ music.play().then(()=>{
+
+  updateMusicButton(true);
+
+ }).catch(()=>{
+
+  notify('يمكنك تشغيل الموسيقى من زر الموسيقى ♫');
+
+ });
+
+ setTimeout(()=>{
+
+  intro.style.display='none';
+
+  notify('مرحباً بكِ في عالم رانيا ♡');
+
+ },1200);
+
+}
+
+function toggleMusic(){
+
+ if(music.paused){
+
+  music.play().then(()=>updateMusicButton(true)).catch(()=>{
+
+   notify('تعذر تشغيل الموسيقى. تأكدي من وجود music.mp3');
+
+  });
+
+ }else{
+
+  music.pause();
+
+  updateMusicButton(false);
+
+ }
+
+}
+
+function updateMusicButton(active){
+
+ const button=document.getElementById('musicButton');
+
+ button.textContent=active?'♫ الموسيقى تعمل':'♫ الموسيقى';
+
+ button.classList.toggle('music-playing',active);
+
+}
+
+music.addEventListener('pause',()=>updateMusicButton(false));
+music.addEventListener('play',()=>updateMusicButton(true));
+
+function toggleVoice(){
+
+ if(voice.paused){
+
+  voice.play().then(()=>{
+
+   document.getElementById('voiceButton').textContent='Ⅱ';
+
+   document.getElementById('voiceStatus').textContent='تعمل الرسالة الصوتية الآن ♡';
+
+  }).catch(()=>{
+
+   notify('أضيفي ملف voice.m4a إلى GitHub أولاً');
+
+  });
+
+ }else{
+
+  voice.pause();
+
+  document.getElementById('voiceButton').textContent='▶';
+
+  document.getElementById('voiceStatus').textContent='تم إيقاف الرسالة مؤقتاً';
+
+ }
+
+}
+
+voice.addEventListener('ended',()=>{
+
+ document.getElementById('voiceButton').textContent='▶';
+
+ document.getElementById('voiceStatus').textContent='انتهت رسالتكِ الصوتية ♡';
+
+});
+
+
+/* ===================================
+   03 — NAVIGATION
+=================================== */
+
+function scrollToSection(id){
+
+ const target=document.getElementById(id);
+
+ if(target){
+
+  target.scrollIntoView({
+   behavior:'smooth',
+   block:'start'
+  });
+
+ }
+
+}
+
+window.addEventListener('scroll',()=>{
+
+ const scrollTop=window.scrollY;
+
+ const total=document.documentElement.scrollHeight-window.innerHeight;
+
+ const percent=total>0?(scrollTop/total)*100:0;
+
+ document.getElementById('progress').style.width=percent+'%';
+
+});
+
+
+/* ===================================
+   04 — LETTER
+=================================== */
+
+let letterOpened=false;
+
+function openLetter(){
+
+ const envelope=document.getElementById('envelope');
+
+ const letter=document.getElementById('letterText');
+
+ letterOpened=!letterOpened;
+
+ envelope.classList.toggle('open',letterOpened);
+
+ letter.classList.toggle('show',letterOpened);
+
+ if(letterOpened){
+
+  setTimeout(()=>{
+
+   letter.scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+   });
+
+  },400);
+
+ }
+
+}
+
+
+/* ===================================
+   05 — SECRET GARDEN
+=================================== */
+
+const flowerMessages=[
+
+ 'أنتِ مثل الوردة، لا تحتاجين إلى أن تشبهي أحداً كي تكوني جميلة. 🌹',
+
+ 'أتمنى أن تتحول أحلامكِ إلى أشياء حقيقية تلمسينها بيديكِ. 🌷',
+
+ 'هناك أشياء صغيرة تجعل العالم جميلاً، وابتسامتكِ واحدة منها. 🌸',
+
+ 'أتمنى أن تجدي السعادة حتى في الأيام العادية. 🌺',
+
+ 'أتمنى أن يسكن قلبكِ السلام والطمأنينة. 🪷',
+
+ 'حتى عندما تصبح السماء غائمة، تذكري أن الشمس لم تختفِ. 🌻',
+
+ 'أنتِ تستحقين باقة من الأيام الجميلة، لا يوماً واحداً فقط. 💐',
+
+ 'السر الأخير: العالم يصبح أجمل عندما نمنح أنفسنا فرصة للحلم. ✨'
+
+];
+
+function flowerMessage(index){
+
+ const box=document.getElementById('flowerSecret');
+
+ box.textContent=flowerMessages[index];
+
+ box.classList.remove('show');
+
+ void box.offsetWidth;
+
+ box.classList.add('show');
+
+}
+
+
+/* ===================================
+   06 — TIME MACHINE
+=================================== */
+
+const futureMessages=[
+
+ 'بعد شهر من الآن، أتمنى أن تكوني قد حققتِ شيئاً صغيراً كنتِ تتمنينه. تذكري أن البدايات الصغيرة تصنع أشياء عظيمة. 🌷',
+
+ 'بعد سنة، أتمنى أن تنظري إلى الوراء وتبتسمي لأنكِ لم تستسلمي لأحلامكِ. سنة كاملة من النمو والفرص تنتظركِ. ✨',
+
+ 'بعد خمس سنوات، أتمنى أن تكوني في المكان الذي طالما حلمتِ به، وأن تكوني فخورة بكل خطوة أخذتِها. 🌌',
+
+ 'بعد عشر سنوات، أتمنى أن تكون حياتكِ مليئة بالسلام والنجاح والذكريات التي تستحق أن تُحكى. ♾️'
+
+];
+
+function chooseFuture(index,button){
+
+ document.querySelectorAll('.machine-options button').forEach(b=>{
+
+  b.classList.remove('selected');
+
+ });
+
+ button.classList.add('selected');
+
+ const result=document.getElementById('futureResult');
+
+ result.textContent=futureMessages[index];
+
+ result.classList.remove('show');
+
+ void result.offsetWidth;
+
+ result.classList.add('show');
+
+}
+
+
+/* ===================================
+   07 — MEMORY GALLERY
+=================================== */
+
+const memoryTitles=[
+
+ 'بداية الحكاية 🌸',
+
+ 'تحت القمر 🌙',
+
+ 'دفء المطر ☔',
+
+ 'حديقة الورد 🌹',
+
+ 'موعد من الأحلام 🕯️',
+
+ 'ليلة الأضواء 🎆',
+
+ 'نحو المستقبل 🌅',
+
+ 'إلى ما لا نهاية ♾️'
+
+];
+
+function showMemory(number){
+
+ const modal=document.getElementById('memoryModal');
+
+ document.getElementById('largeMemory').src='memory'+number+'.jpg';
+
+ document.getElementById('memoryCaption').textContent=
+ memoryTitles[number-1]+' — Abdo & Rania ♡';
+
+ modal.classList.add('show');
+
+}
+
+function closeMemory(){
+
+ document.getElementById('memoryModal').classList.remove('show');
+
+}
+
+document.addEventListener('keydown',e=>{
+
+ if(e.key==='Escape')closeMemory();
+
+});
+
+
+/* ===================================
+   08 — WISH JAR
+=================================== */
+
+const wishes=[
+
+ 'أتمنى أن يكون هذا العام بداية أجمل حكاياتكِ.',
+
+ 'أتمنى أن تضحكي كثيراً وأن تنسي كل ما أحزنكِ.',
+
+ 'أتمنى أن تقتربي من كل أحلامكِ.',
+
+ 'أتمنى أن تجدي السعادة في أبسط التفاصيل.',
+
+ 'أتمنى أن تلتقي بالأشياء الجميلة التي تستحقينها.',
+
+ 'أتمنى أن تكون ثقتكِ بنفسكِ أكبر كل يوم.',
+
+ 'أتمنى أن تنجحي في كل خطوة تخطينها.',
+
+ 'أتمنى ألا تنطفئ النجمة التي بداخلكِ.',
+
+ 'أتمنى أن تجدي أشخاصاً يجعلون أيامكِ أجمل.',
+
+ 'أتمنى أن يكون القادم ألطف من الماضي.',
+
+ 'أتمنى أن تحققي حلماً طال انتظاره.',
+
+ 'أتمنى أن تكون ابتسامتكِ حاضرة دائماً.',
+
+ 'أتمنى أن تسافري إلى أماكن تشبه أحلامكِ.',
+
+ 'أتمنى أن تكتشفي في نفسكِ قوة لم تعرفيها من قبل.',
+
+ 'أتمنى أن تكون هذه السنة مليئة بالمفاجآت الجميلة.',
+
+ 'أتمنى أن لا تخافي من البدايات الجديدة.',
+
+ 'أتمنى أن تجدي الراحة بعد كل تعب.',
+
+ 'أتمنى أن تحبي نفسكِ أكثر وأكثر.',
+
+ 'أتمنى أن يكون كل يوم يحمل لكِ سبباً للفرح.',
+
+ 'أتمنى أن تبقى أحلامكِ أكبر من مخاوفكِ.',
+
+ 'أتمنى أن تصنعي ذكريات جميلة لا تنسينها.',
+
+ 'أتمنى أن يكون مستقبلكِ مشرقاً مثل النجوم.',
+
+ 'أتمنى أن تحصلي على كل ما تتمنينه.',
+
+ 'أتمنى أن تكون 2027 سنة استثنائية لكِ.',
+
+ 'أتمنى أن تظل روحكِ جميلة مهما تغير العالم.'
+
+];
+
+let wishIndex=0;
+
+function showWish(){
+
+ document.getElementById('wishNumber').textContent=
+ 'WISH '+String(wishIndex+1).padStart(3,'0');
+
+ const el=document.getElementById('wishText');
+
+ el.textContent=wishes[wishIndex];
+
+ el.style.animation='none';
+
+ void el.offsetWidth;
+
+ el.style.animation='appear .5s';
+
+}
+
+function nextWish(){
+
+ wishIndex=(wishIndex+1)%wishes.length;
+
+ showWish();
+
+ createConfetti(12);
+
+}
+
+function randomWish(){
+
+ let newIndex;
+
+ do{
+
+  newIndex=Math.floor(Math.random()*wishes.length);
+
+ }while(newIndex===wishIndex && wishes.length>1);
+
+ wishIndex=newIndex;
+
+ showWish();
+
+ createConfetti(20);
+
+}
+
+
+/* ===================================
+   09 — INTERACTIVE GAME
+=================================== */
+
+const questions=[
+
+ {
+
+  q:'ما الشيء الذي يجعل هذه الهدية مميزة؟',
+
+  answers:[
+   'أنها مجرد موقع',
+   'أنها صُنعت خصيصاً لكِ',
+   'أنها تحتوي على نجوم',
+   'أنها تحتوي على صور'
+  ],
+
+  correct:1,
+
+  feedback:'بالضبط! كل تفاصيلها صنعت خصيصاً من أجلكِ. ❤️'
+
+ },
+
+ {
+
+  q:'ما الذي تتمنينه أكثر في عام 2027؟',
+
+  answers:[
+   'النجاح والسعادة',
+   'أيام حزينة',
+   'التخلي عن الأحلام',
+   'نسيان كل شيء جميل'
+  ],
+
+  correct:0,
+
+  feedback:'أمنية جميلة! أتمنى أن تحصلي على كل ذلك وأكثر. ✨'
+
+ },
+
+ {
+
+  q:'إذا كان بإمكانكِ اختيار مكان خيالي، ماذا تختارين؟',
+
+  answers:[
+   'قلعة في الفضاء',
+   'غابة من الورود',
+   'جزيرة تحت النجوم',
+   'كلها جميلة!'
+  ],
+
+  correct:3,
+
+  feedback:'إجابة مثالية! عالمكِ يجب أن يكون مليئاً بكل الأشياء الجميلة. 🌌'
+
+ },
+
+ {
+
+  q:'من الذي صنع لكِ هذا العالم؟',
+
+  answers:[
+   'شخص مجهول',
+   'عبدو',
+   'الأقمار',
+   'النجوم'
+  ],
+
+  correct:1,
+
+  feedback:'أحسنتِ! وصلنا إلى النهاية يا رانيا. عبدو يتمنى لكِ عاماً جميلاً. 💗'
+
+ }
+
+];
+
+let questionIndex=0;
+let score=0;
+let answered=false;
+
+function renderQuestion(){
+
+ const q=questions[questionIndex];
+
+ document.getElementById('gameCounter').textContent=
+ 'QUESTION '+String(questionIndex+1).padStart(2,'0')+' / 04';
+
+ document.getElementById('gameQuestion').textContent=q.q;
+
+ document.getElementById('gameFeedback').textContent='';
+
+ document.getElementById('gameNext').style.display='none';
+
+ const answers=document.getElementById('answers');
+
+ answers.innerHTML='';
+
+ answered=false;
+
+ q.answers.forEach((answer,index)=>{
+
+  const button=document.createElement('button');
+
+  button.className='answer';
+
+  button.textContent=answer;
+
+  button.onclick=()=>answerGame(index);
+
+  answers.appendChild(button);
+
+ });
+
+}
+
+function answerGame(index){
+
+ if(answered)return;
+
+ answered=true;
+
+ const q=questions[questionIndex];
+
+ const buttons=document.querySelectorAll('.answer');
+
+ buttons[index].classList.add(index===q.correct?'correct':'wrong');
+
+ if(index===q.correct){
+
+  score++;
+
+  document.getElementById('gameFeedback').textContent=q.feedback;
+
+ }else{
+
+  buttons[q.correct].classList.add('correct');
+
+  document.getElementById('gameFeedback').textContent=
+   'لا بأس! المهم أن تستمتعي برحلتكِ. ❤️';
+
+ }
+
+ const next=document.getElementById('gameNext');
+
+ next.style.display='inline-block';
+
+ next.textContent=questionIndex===questions.length-1?
+ 'اكتشفي النتيجة 💗':'السؤال التالي ←';
+
+}
+
+function nextQuestion(){
+
+ if(!answered)return;
+
+ if(questionIndex<questions.length-1){
+
+  questionIndex++;
+
+  renderQuestion();
+
+ }else{
+
+  document.getElementById('gameQuestion').textContent=
+   'انتهت مغامرتكِ يا رانيا!';
+
+  document.getElementById('answers').innerHTML='';
+
+  document.getElementById('gameFeedback').textContent=
+   'أجبتِ إجابة صحيحة عن '+score+' من 4. والأهم أن عالمكِ أصبح مليئاً بالحب والأمنيات. ❤️';
+
+  document.getElementById('gameNext').textContent='إعادة اللعبة';
+
+  document.getElementById('gameNext').onclick=restartGame;
+
+ }
+
+}
+
+function restartGame(){
+
+ questionIndex=0;
+
+ score=0;
+
+ document.getElementById('gameNext').onclick=nextQuestion;
+
+ renderQuestion();
+
+}
+
+
+/* ===================================
+   10 — LAST PROMISE
+=================================== */
+
+let promiseOpened=false;
+
+function revealPromise(){
+
+ if(promiseOpened)return;
+
+ promiseOpened=true;
+
+ document.getElementById('promiseReveal').classList.add('show');
+
+ createConfetti(65);
+
+ document.getElementById('promiseReveal').scrollIntoView({
+  behavior:'smooth',
+  block:'center'
+ });
+
+}
+
+
+/* ===================================
+   11 — CONFETTI
+=================================== */
+
+function createConfetti(amount){
+
+ const symbols=['♡','✦','♥','🌸','✨','💗'];
+
+ for(let i=0;i<amount;i++){
+
+  const item=document.createElement('span');
+
+  item.className='confetti';
+
+  item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+
+  item.style.left=Math.random()*100+'%';
+
+  item.style.fontSize=(12+Math.random()*18)+'px';
+
+  item.style.color=['#ff9bc9','#e8c58c','#c4a5ef','#ffffff'][Math.floor(Math.random()*4)];
+
+  item.style.animationDuration=(3+Math.random()*4)+'s';
+
+  document.body.appendChild(item);
+
+  setTimeout(()=>item.remove(),7500);
+
+ }
+
+}
+
+
+/* ===================================
+   12 — TOAST
+=================================== */
+
+let toastTimer;
+
+function notify(message){
+
+ const toast=document.getElementById('toast');
+
+ toast.textContent=message;
+
+ toast.classList.add('show');
+
+ clearTimeout(toastTimer);
+
+ toastTimer=setTimeout(()=>{
+
+  toast.classList.remove('show');
+
+ },3000);
+
+}
+
+
+/* ===================================
+   13 — RESTART
+=================================== */
+
+function restartWorld(){
+
+ window.scrollTo({
+  top:0,
+  behavior:'smooth'
+ });
+
+ createConfetti(40);
+
+ notify('كل مرة تبدأ فيها الحكاية تصبح أجمل ♡');
+
+}
+
+
+/* ===================================
+   14 — INITIALIZATION
+=================================== */
+
+showWish();
+
+renderQuestion();
+
+document.addEventListener('visibilitychange',()=>{
+
+ if(document.hidden){
+
+  // لا نوقف الموسيقى تلقائياً.
+
+ }
+
+});
+
+</script>
+
+</body>
+</html>
